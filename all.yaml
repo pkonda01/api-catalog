@@ -1,0 +1,9 @@
+apiVersion: backstage.io/v1alpha1
+kind: Location
+metadata:
+  name: api-catalog
+  description: All APIs in the catalog
+spec:
+  targets:
+    - ./petstore/catalog-info.yaml
+    - ./reqres/catalog-info.yaml

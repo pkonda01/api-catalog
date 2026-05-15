@@ -1,0 +1,34 @@
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: reqres-service
+  description: ReqRes - sample microservice for user management
+  tags:
+    - nodejs
+    - rest
+  links:
+    - url: https://reqres.in
+      title: Live Instance
+spec:
+  type: service
+  lifecycle: production
+  owner: guests
+  system: demo-microservices
+  providesApis:
+    - reqres-api
+---
+apiVersion: backstage.io/v1alpha1
+kind: API
+metadata:
+  name: reqres-api
+  description: ReqRes API for user CRUD operations
+  tags:
+    - rest
+    - openapi
+spec:
+  type: openapi
+  lifecycle: production
+  owner: guests
+  system: demo-microservices
+  definition:
+    $text: ./reqres-openapi.yaml

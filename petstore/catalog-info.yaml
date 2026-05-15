@@ -1,0 +1,42 @@
+apiVersion: backstage.io/v1alpha1
+kind: System
+metadata:
+  name: demo-microservices
+  description: Demo microservices for test platform
+spec:
+  owner: guests
+---
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: petstore-service
+  description: Pet Store - sample microservice for managing pets
+  tags:
+    - java
+    - rest
+  links:
+    - url: https://petstore.swagger.io
+      title: Live Instance
+spec:
+  type: service
+  lifecycle: production
+  owner: guests
+  system: demo-microservices
+  providesApis:
+    - petstore-api
+---
+apiVersion: backstage.io/v1alpha1
+kind: API
+metadata:
+  name: petstore-api
+  description: Petstore API for managing pets, orders, and users
+  tags:
+    - rest
+    - openapi
+spec:
+  type: openapi
+  lifecycle: production
+  owner: guests
+  system: demo-microservices
+  definition:
+    $text: ./petstore-openapi.yaml
